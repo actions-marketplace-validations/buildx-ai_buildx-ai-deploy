@@ -1,0 +1,34 @@
+name: Deploy to BuildX-AI
+description: Upload your built website to a BuildX-AI custom app and publish it on every push.
+author: BuildX-AI
+branding:
+  icon: upload-cloud
+  color: blue
+inputs:
+  app-id:
+    description: ID of the BuildX-AI custom app.
+    required: true
+  api-key:
+    description: BuildX-AI API key. Keep it in a GitHub secret.
+    required: true
+  folder:
+    description: The built folder, such as dist, build or out.
+    required: true
+  publish:
+    description: '"true" puts the new version live. "false" updates the draft only.'
+    default: 'true'
+  clean:
+    description: '"true" removes files from the app that are not in this build.'
+    default: 'true'
+  api-url:
+    description: Address of the BuildX-AI API.
+    default: https://api.buildx-ai.dev/api
+outputs:
+  files:
+    description: How many files were uploaded.
+runs:
+  using: node24
+  pre: src/start.mjs
+  main: src/index.mjs
+  post: src/finish.mjs
+  post-if: failure() || cancelled()
