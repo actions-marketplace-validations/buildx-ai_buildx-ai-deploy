@@ -50,7 +50,7 @@ beforeEach(async () => {
             return answer(200, state.files.get(id));
         }
         if (url.pathname === `${base}/publish`) {
-            state.live = Object.fromEntries([...state.files.values()].filter(file => file.name !== 'buildx-deploy').map(file => [`${file.path ? `${file.path}/` : ''}${file.name}.${file.extension}`, state.stored.get(file.url).text]));
+            state.live = Object.fromEntries([...state.files.values()].filter(file => file.name !== 'buildx-ai-deploy').map(file => [`${file.path ? `${file.path}/` : ''}${file.name}.${file.extension}`, state.stored.get(file.url).text]));
             return answer(200, {});
         }
         return answer(404);
@@ -62,10 +62,10 @@ afterEach(async () => { server.closeAllConnections(); server.close(); await rm(f
 
 /** What the console would read. */
 const shown = () => {
-    const file = [...state.files.values()].find(({ name, path: at, extension }) => name === 'buildx-deploy' && extension === 'json' && at === '');
+    const file = [...state.files.values()].find(({ name, path: at, extension }) => name === 'buildx-ai-deploy' && extension === 'json' && at === '');
     return file ? JSON.parse(state.stored.get(file.url).text) : null;
 };
-const siteFiles = () => [...state.files.values()].filter(({ name }) => name !== 'buildx-deploy');
+const siteFiles = () => [...state.files.values()].filter(({ name }) => name !== 'buildx-ai-deploy');
 
 const site = async files => {
     await rm(folder, { recursive: true });

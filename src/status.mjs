@@ -5,7 +5,7 @@
  */
 import { filePath } from './site.mjs';
 
-const FILE = { path: '', name: 'buildx-deploy', extension: 'json' };
+const FILE = { path: '', name: 'buildx-ai-deploy', extension: 'json' };
 export const STATUS_FILE = filePath(FILE);
 
 export const isStatusFile = file => filePath({ ...file, path: file.path ?? '', extension: file.extension ?? '' }) === STATUS_FILE;

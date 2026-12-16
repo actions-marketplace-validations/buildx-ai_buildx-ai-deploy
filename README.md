@@ -86,7 +86,7 @@ For a plain HTML site, remove the `setup-node` and `npm` steps and set `folder` 
 
 - **Keep the API key secret.** Never write it in the workflow file. To stop deploys, delete the key in BuildX-AI.
 - **If a deploy fails before publishing, the live site stays as it was.**
-- The Action saves a small `buildx-deploy.json` file with your app. It holds the last deploy's status,
+- The Action saves a small `buildx-ai-deploy.json` file with your app. It holds the last deploy's status,
   time and any error message. Anyone with the app's ID can read it.
 
 ## Common problems
