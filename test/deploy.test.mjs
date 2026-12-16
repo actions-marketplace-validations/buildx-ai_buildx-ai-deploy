@@ -251,5 +251,6 @@ test('the Marketplace listing is complete, and its README matches the inputs', a
     assert.match(metadata, /^branding:\n  icon: \S+\n  color: \S+$/m);
     const declared = [...metadata.split('\noutputs:')[0].split('\ninputs:')[1].matchAll(/^  ([\w-]+):$/gm)].map(([, name]) => name);
     const documented = [...readme.split('## Inputs')[1].split('## Output')[0].matchAll(/^\| `([\w-]+)`/gm)].map(([, name]) => name);
-    assert.deepEqual(documented.sort(), declared.sort());
+    // api-url is for BuildX-AI's own testing, so the guide leaves it out.
+    assert.deepEqual(documented.sort(), declared.filter(name => name !== 'api-url').sort());
 });

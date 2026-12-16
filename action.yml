@@ -21,7 +21,7 @@ inputs:
     description: '"true" removes files from the app that are not in this build.'
     default: 'true'
   api-url:
-    description: Address of the BuildX-AI API.
+    description: For BuildX-AI's own testing only. Leave it out.
     default: https://api.buildx-ai.dev/api
 outputs:
   files:

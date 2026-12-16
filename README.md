@@ -75,7 +75,6 @@ For a plain HTML site, remove the `setup-node` and `npm` steps and set `folder` 
 | `folder` | Yes | | The built folder, such as `dist`, `build` or `out`. |
 | `publish` | No | `true` | `true` puts the new version live. `false` updates only the draft. |
 | `clean` | No | `true` | `true` removes the app's files that are not in this build. |
-| `api-url` | No | `https://api.buildx-ai.dev/api` | The address of the BuildX-AI API. |
 
 ## Output
 
