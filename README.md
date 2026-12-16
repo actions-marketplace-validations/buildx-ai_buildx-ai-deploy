@@ -17,7 +17,24 @@ You need three things:
 
 1. In your GitHub repository, open **Settings → Secrets and variables → Actions** and save your API key
    as a secret named `BUILDX_API_KEY`.
-2. Add this file as `.github/workflows/buildx-deploy.yml`, with your own app ID:
+2. In your workflow file, add this step after the one that builds your site:
+
+```yaml
+      - uses: zrieq/buildx-ai-deploy@v1
+        with:
+          folder: dist
+          api-key: ${{ secrets.BUILDX_API_KEY }}
+          app-id: YOUR_APP_ID
+```
+
+3. Set `app-id` to your own app ID, and `folder` to the folder your build makes.
+4. Commit and push. Each time the workflow runs, it updates your app. The **Actions** tab of your
+   repository shows each deploy and whether it worked.
+
+## Example of a full workflow
+
+This is only an example, for a project that has no workflow yet. If you already have one, you don't need it.
+Save it as `.github/workflows/buildx-deploy.yml`, and each push to `main` builds and deploys your site:
 
 ```yaml
 name: Deploy to BuildX-AI
@@ -50,9 +67,6 @@ jobs:
           api-key: ${{ secrets.BUILDX_API_KEY }}
           app-id: YOUR_APP_ID
 ```
-
-3. Commit it. Each push to `main` now builds your site and updates your app. BuildX-AI shows when an
-   update is running, done or failed.
 
 For a plain HTML site, remove the `setup-node` and `npm` steps and set `folder` to the folder that has your
 `index.html`.
