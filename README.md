@@ -20,7 +20,7 @@ You need three things:
 2. In your workflow file, add this step after the one that builds your site:
 
 ```yaml
-      - uses: zrieq/buildx-ai-deploy@v1
+      - uses: buildx-ai/buildx-ai-deploy@v1
         with:
           folder: dist
           api-key: ${{ secrets.BUILDX_API_KEY }}
@@ -61,7 +61,7 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - uses: zrieq/buildx-ai-deploy@v1
+      - uses: buildx-ai/buildx-ai-deploy@v1
         with:
           folder: dist
           api-key: ${{ secrets.BUILDX_API_KEY }}
